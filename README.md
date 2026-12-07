@@ -16,7 +16,7 @@ Abre la dirección local indicada por Streamlit. El script genera una clave temp
 
 ## Demostración integrada en Streamlit Community Cloud
 
-Repositorio: https://github.com/Alexis0rtiz/TecnoBot. Selecciona `streamlit_app.py` y Python 3.12. Este punto de entrada inicia Flask en un único proceso Gunicorn con clave aleatoria, prueba su disponibilidad e intenta registrar un Cloudflare Quick Tunnel. Mientras se conecta, o si el host no permite el túnel, Streamlit usa la API interna en localhost. El frontend no necesita que el estudiante mantenga encendida una computadora. La dirección del túnel puede cambiar. Una URL pública de la interfaz debe validarse con chat e imagen antes de la entrega.
+Repositorio: https://github.com/Alexis0rtiz/TecnoBot. Selecciona `streamlit_app.py`. El despliegue usa Python 3.14 con TensorFlow CPU 2.22.0; la instalación local del manual usa Python 3.12. Este punto de entrada inicia Flask en un único proceso Gunicorn con clave aleatoria, prueba su disponibilidad e intenta registrar un Cloudflare Quick Tunnel. Mientras se conecta, o si el host no permite el túnel, Streamlit usa la API interna en localhost. El frontend no necesita que el estudiante mantenga encendida una computadora. La dirección del túnel puede cambiar. Interfaz pública: https://tecnobot-alexisortiz.streamlit.app/. En Inspección, «Analizar muestra NEU» ejecuta el clasificador sobre una fotografía de prueba sin que tengas que descargarla.
 
 ## Publicación: GitHub + Streamlit Community Cloud + Cloudflare Tunnel
 
@@ -27,7 +27,7 @@ Topología: navegador → dominio público de Streamlit → HTTPS del túnel →
 3. Instala cloudflared siguiendo la documentación de Cloudflare. En una segunda terminal del mismo host ejecuta bash scripts/tunel.sh. Mantén ambas terminales activas. Copia la dirección HTTPS que cloudflared asigne y comprueba GET /healthz desde otra red. Al reiniciar un Quick Tunnel cambia la dirección; usa un túnel con nombre y dominio propio para un periodo de evaluación prolongado. La suspensión del host también interrumpe el servicio.
 4. Inicia sesión en https://share.streamlit.io y concede acceso al repositorio. En Create app selecciona el repositorio, la rama publicada y app.py. En Advanced settings usa Python 3.12 y configura Secrets en formato TOML, con las claves TECNOBOT_API_URL (URL HTTPS del túnel, sin /healthz) y TECNOBOT_API_KEY (idéntica a la del host). Publica con visibilidad pública. La URL de entrega es la de la interfaz .streamlit.app; la del túnel solo sirve a la API.
 5. Verificación de aceptación: ventana privada → «sensores» → respuesta → consulta visual de la muestra NEU → «último resultado» → comprobar coincidencia → «Borrar mi sesión». Anota la URL real y fecha de comprobación. Si la interfaz abre pero la API no responde, verifica el host, el túnel, la clave y la URL configurada. No confundas la vista inicial con un despliegue funcional.
-6. Estado de esta entrega: las evidencias incluidas son locales. No se incluye ninguna URL de aplicación pública sin comprobación.
+6. El informe de entrega distingue las pruebas locales de las verificaciones desde el dominio público.
 
 ## Contrato de la API
 

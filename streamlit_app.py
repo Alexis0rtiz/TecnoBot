@@ -6,7 +6,7 @@ import streamlit as st
 @st.cache_resource
 def codigo():
     p=Path(__file__).resolve().with_name('TecnoBot.zip')
-    if hashlib.sha256(p.read_bytes()).hexdigest()!='688ef3bbb52220851b572821b1af394790ac04e263bccbabd637e14e487f5d09':raise ValueError('El proyecto no coincide con la edición publicada.')
+    if hashlib.sha256(p.read_bytes()).hexdigest()!='acfaa50936abae374f9033ab1ecbfc9ca9421cf941ad21ce4591c679f5401d42':raise ValueError('El proyecto no coincide con la edición publicada.')
     d=Path(tempfile.mkdtemp(prefix='tecnobot-fuentes-'))
     with zipfile.ZipFile(p) as z:z.extractall(d)
     return d
